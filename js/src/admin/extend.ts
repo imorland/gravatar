@@ -12,6 +12,13 @@ export default [
       help: app.translator.trans('ianm-gravatar.admin.settings.proxy.helptext'),
     }))
     .setting(() => ({
+      label: app.translator.trans('ianm-gravatar.admin.settings.base-url.title'),
+      setting: 'ianm-gravatar.base-url',
+      type: 'url',
+      placeholder: 'https://www.gravatar.com/avatar/',
+      help: app.translator.trans('ianm-gravatar.admin.settings.base-url.helptext'),
+    }))
+    .setting(() => ({
       label: app.translator.trans('ianm-gravatar.admin.settings.replace-flarum-custom.title'),
       setting: 'ianm-gravatar.replace-flarum-custom',
       type: 'bool',

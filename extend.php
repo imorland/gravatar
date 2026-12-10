@@ -13,6 +13,7 @@ namespace IanM\Gravatar;
 
 use Flarum\Api\Resource;
 use Flarum\Extend;
+use Flarum\Settings\Event\Saving;
 use IanM\Gravatar\Provider\GravatarProvider;
 
 return [
@@ -47,5 +48,9 @@ return [
         ->default('ianm-gravatar.rating', 'g')
         ->default('ianm-gravatar.proxy', false)
         ->default('ianm-gravatar.force-default', false)
-        ->default('ianm-gravatar.replace-flarum-custom', false),
+        ->default('ianm-gravatar.replace-flarum-custom', false)
+        ->default('ianm-gravatar.base-url', ''),
+
+    (new Extend\Event())
+        ->listen(Saving::class, Listener\ValidateBaseUrl::class),
 ];

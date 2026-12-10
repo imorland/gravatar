@@ -12,6 +12,7 @@ A [Flarum](http://flarum.org) extension. Add [gravatar](https://gravatar.com/) a
 - Option to override a user-set Gravatar with one from the chosen default set
 - Support for restricting Gravatars to their content rating
 - Proxy fetching gravatar images via the forum
+- Optional Gravatar mirror URL, for regions where gravatar.com is blocked or slow
 
 ![forum](https://user-images.githubusercontent.com/16573496/123618543-370b0200-d800-11eb-8b8b-15da53071874.png)
 
