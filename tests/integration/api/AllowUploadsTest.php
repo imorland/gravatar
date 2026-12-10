@@ -31,12 +31,12 @@ class AllowUploadsTest extends TestCase
             User::class => [
                 ['avatar_url' => null] + $this->normalUser(),
                 [
-                    'id' => 3,
-                    'username' => 'uploader',
-                    'password' => '$2y$10$LO59tiT7uggl6Oe23o/O6.utnF6ipngYjvMvaxo1TciKqBttDNKim',
-                    'email' => 'uploader@machine.local',
+                    'id'                 => 3,
+                    'username'           => 'uploader',
+                    'password'           => '$2y$10$LO59tiT7uggl6Oe23o/O6.utnF6ipngYjvMvaxo1TciKqBttDNKim',
+                    'email'              => 'uploader@machine.local',
                     'is_email_confirmed' => 1,
-                    'avatar_url' => 'ABCDEFGHabcdefgh.webp',
+                    'avatar_url'         => 'ABCDEFGHabcdefgh.webp',
                 ],
             ],
         ]);

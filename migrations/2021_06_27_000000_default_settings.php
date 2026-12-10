@@ -13,5 +13,5 @@ use Flarum\Database\Migration;
 
 return Migration::addSettings([
     'ianm-gravatar.default' => 'mp',
-    'ianm-gravatar.rating' => 'g',
+    'ianm-gravatar.rating'  => 'g',
 ]);

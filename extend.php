@@ -39,7 +39,7 @@ return [
 
     (new Extend\ApiResource(Resource\UserResource::class))
         // Not Gravatar::allowsUploads(): Gravatar needs the UrlGenerator, which needs the routes being built here.
-        ->removeEndpoints(['avatar.upload'], fn () => ! resolve(SettingsRepositoryInterface::class)->get('ianm-gravatar.allow-uploads'))
+        ->removeEndpoints(['avatar.upload'], fn () => !resolve(SettingsRepositoryInterface::class)->get('ianm-gravatar.allow-uploads'))
         ->fields(Api\UserResourceFields::class)
         ->field('avatarUrl', Api\UserResourceFields::avatarUrl(...))
         ->field('avatarSrcset', Api\UserResourceFields::avatarSrcset(...)),

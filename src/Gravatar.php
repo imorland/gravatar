@@ -43,7 +43,7 @@ class Gravatar
             return true;
         }
 
-        return ! $this->allowsUploads() && (bool) $this->settings->get('ianm-gravatar.replace-flarum-custom');
+        return !$this->allowsUploads() && (bool) $this->settings->get('ianm-gravatar.replace-flarum-custom');
     }
 
     public function allowsUploads(): bool
