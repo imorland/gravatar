@@ -39,7 +39,16 @@ class Gravatar
      */
     public function usesGravatar(User $user): bool
     {
-        return empty($user->avatar_url) || (bool) $this->settings->get('ianm-gravatar.replace-flarum-custom');
+        if (empty($user->avatar_url)) {
+            return true;
+        }
+
+        return ! $this->allowsUploads() && (bool) $this->settings->get('ianm-gravatar.replace-flarum-custom');
+    }
+
+    public function allowsUploads(): bool
+    {
+        return (bool) $this->settings->get('ianm-gravatar.allow-uploads');
     }
 
     /**

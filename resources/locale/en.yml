@@ -4,9 +4,12 @@ ianm-gravatar:
       proxy: 
         title: Proxy gravatars
         helptext: By default, gravatar URLs are fetched directly from gravatar.com. This enables all gravatar requests to be served directly by the forum itself.
+      allow-uploads:
+        title: Allow avatar uploads
+        helptext: Let users upload an avatar to the forum instead of using their Gravatar. Users who haven't uploaded one, or who remove theirs, are shown their Gravatar.
       replace-flarum-custom:
         title: Replace custom avatars uploaded to Forum
-        helptext: Replace custom avatars already uploaded to the forum with a Gravatar
+        helptext: Replace custom avatars already uploaded to the forum with a Gravatar. Has no effect while avatar uploads are allowed.
       defaults:
         title: Defaults
         helptext: What happens when an email address has no matching Gravatar image? Gravatar has a number of built in options which you can use as defaults. Most of these work by taking the requested email hash and using it to generate a themed image that is unique to that email address.

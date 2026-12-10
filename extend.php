@@ -13,6 +13,7 @@ namespace IanM\Gravatar;
 
 use Flarum\Api\Resource;
 use Flarum\Extend;
+use Flarum\Settings\SettingsRepositoryInterface;
 use IanM\Gravatar\Provider\GravatarProvider;
 
 return [
@@ -37,7 +38,8 @@ return [
         ->register(GravatarProvider::class),
 
     (new Extend\ApiResource(Resource\UserResource::class))
-        ->removeEndpoints(['avatar.upload'])
+        // Not Gravatar::allowsUploads(): Gravatar needs the UrlGenerator, which needs the routes being built here.
+        ->removeEndpoints(['avatar.upload'], fn () => ! resolve(SettingsRepositoryInterface::class)->get('ianm-gravatar.allow-uploads'))
         ->fields(Api\UserResourceFields::class)
         ->field('avatarUrl', Api\UserResourceFields::avatarUrl(...))
         ->field('avatarSrcset', Api\UserResourceFields::avatarSrcset(...)),
@@ -47,5 +49,7 @@ return [
         ->default('ianm-gravatar.rating', 'g')
         ->default('ianm-gravatar.proxy', false)
         ->default('ianm-gravatar.force-default', false)
-        ->default('ianm-gravatar.replace-flarum-custom', false),
+        ->default('ianm-gravatar.replace-flarum-custom', false)
+        ->default('ianm-gravatar.allow-uploads', false)
+        ->serializeToForum('ianmGravatarAllowUploads', 'ianm-gravatar.allow-uploads', 'boolval'),
 ];
