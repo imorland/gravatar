@@ -9,18 +9,12 @@
  * file that was distributed with this source code.
  */
 
-use Flarum\Settings\SettingsRepositoryInterface;
 use Illuminate\Database\Schema\Builder;
 
+// Must not resolve flarum.settings: the installer runs migrations before it is bound.
 return [
     'up' => function (Builder $schema) {
-        /**
-         * @var SettingsRepositoryInterface
-         */
-        $settings = resolve('flarum.settings');
-
-        $settings->set('ianm-gravatar.default', 'mp');
-        $settings->set('ianm-gravatar.rating', 'g');
+        //
     },
     'down' => function (Builder $schema) {
         //
