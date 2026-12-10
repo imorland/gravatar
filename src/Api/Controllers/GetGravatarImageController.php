@@ -62,11 +62,11 @@ class GetGravatarImageController implements RequestHandlerInterface
             // response must not hold a worker. Not streamed, so cURL enforces
             // the total timeout and the progress callback can abort the transfer.
             $res = $this->client->request('GET', $this->gravatar->getRemote($id, $size), [
-                'headers' => ['Accept' => implode(', ', self::ALLOWED_TYPES)],
+                'headers'         => ['Accept' => implode(', ', self::ALLOWED_TYPES)],
                 'allow_redirects' => false,
                 'connect_timeout' => 3,
-                'timeout' => 5,
-                'on_headers' => function (ResponseInterface $res) use ($reject) {
+                'timeout'         => 5,
+                'on_headers'      => function (ResponseInterface $res) use ($reject) {
                     if (
                         $res->getStatusCode() !== 200
                         || !in_array($this->mediaType($res), self::ALLOWED_TYPES, true)
@@ -96,7 +96,7 @@ class GetGravatarImageController implements RequestHandlerInterface
         }
 
         return new Response(200, [
-            'Content-Type' => $this->mediaType($res),
+            'Content-Type'            => $this->mediaType($res),
             'Content-Security-Policy' => "default-src 'none'; sandbox",
         ], $contents);
     }

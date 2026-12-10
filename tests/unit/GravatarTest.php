@@ -28,9 +28,9 @@ class GravatarTest extends TestCase
         $settings = $this->createStub(SettingsRepositoryInterface::class);
         $settings->method('get')->willReturnCallback(fn (string $key) => match ($key) {
             'ianm-gravatar.base-url' => $baseUrl,
-            'ianm-gravatar.default' => 'mp',
-            'ianm-gravatar.rating' => 'g',
-            default => null,
+            'ianm-gravatar.default'  => 'mp',
+            'ianm-gravatar.rating'   => 'g',
+            default                  => null,
         });
 
         return new Gravatar($settings, $this->createStub(UrlGenerator::class));
@@ -56,18 +56,18 @@ class GravatarTest extends TestCase
     public static function defaultBaseUrls(): array
     {
         return [
-            'unset' => [null],
-            'empty' => [''],
-            'whitespace' => ['   '],
-            'not a url' => ['gravatar.loli.net/avatar/'],
-            'file scheme' => ['file:///etc/'],
-            'javascript scheme' => ['javascript:alert(1)//'],
-            'ftp scheme' => ['ftp://mirror.example.com/avatar/'],
-            'plain http' => ['http://mirror.example.com/avatar/'],
-            'query string' => ['https://mirror.example.com/avatar/?v=1'],
+            'unset'              => [null],
+            'empty'              => [''],
+            'whitespace'         => ['   '],
+            'not a url'          => ['gravatar.loli.net/avatar/'],
+            'file scheme'        => ['file:///etc/'],
+            'javascript scheme'  => ['javascript:alert(1)//'],
+            'ftp scheme'         => ['ftp://mirror.example.com/avatar/'],
+            'plain http'         => ['http://mirror.example.com/avatar/'],
+            'query string'       => ['https://mirror.example.com/avatar/?v=1'],
             'empty query string' => ['https://mirror.example.com/avatar/?'],
-            'fragment' => ['https://mirror.example.com/avatar/#'],
-            'credentials' => ['https://user:secret@mirror.example.com/avatar/'],
+            'fragment'           => ['https://mirror.example.com/avatar/#'],
+            'credentials'        => ['https://user:secret@mirror.example.com/avatar/'],
         ];
     }
 
@@ -83,11 +83,11 @@ class GravatarTest extends TestCase
     public static function customBaseUrls(): array
     {
         return [
-            'trailing slash' => ['https://gravatar.loli.net/avatar/', 'https://gravatar.loli.net/avatar/'],
-            'no trailing slash' => ['https://sdn.geekzu.org/avatar', 'https://sdn.geekzu.org/avatar/'],
+            'trailing slash'         => ['https://gravatar.loli.net/avatar/', 'https://gravatar.loli.net/avatar/'],
+            'no trailing slash'      => ['https://sdn.geekzu.org/avatar', 'https://sdn.geekzu.org/avatar/'],
             'surrounding whitespace' => [' https://cravatar.cn/avatar/ ', 'https://cravatar.cn/avatar/'],
-            'upper-case scheme' => ['HTTPS://cravatar.cn/avatar/', 'HTTPS://cravatar.cn/avatar/'],
-            'port' => ['https://mirror.example.com:8443/avatar/', 'https://mirror.example.com:8443/avatar/'],
+            'upper-case scheme'      => ['HTTPS://cravatar.cn/avatar/', 'HTTPS://cravatar.cn/avatar/'],
+            'port'                   => ['https://mirror.example.com:8443/avatar/', 'https://mirror.example.com:8443/avatar/'],
         ];
     }
 

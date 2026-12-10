@@ -120,13 +120,13 @@ class ProxyTest extends TestCase
     public static function refusedResponses(): array
     {
         return [
-            'svg' => [200, ['Content-Type' => 'image/svg+xml'], '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'],
-            'html' => [200, ['Content-Type' => 'text/html'], '<p>hi</p>'],
-            'redirect' => [302, ['Location' => 'http://127.0.0.1/'], ''],
-            'empty' => [200, ['Content-Type' => 'image/png'], ''],
-            'not found' => [404, ['Content-Type' => 'image/png'], 'png-bytes'],
+            'svg'                => [200, ['Content-Type' => 'image/svg+xml'], '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'],
+            'html'               => [200, ['Content-Type' => 'text/html'], '<p>hi</p>'],
+            'redirect'           => [302, ['Location' => 'http://127.0.0.1/'], ''],
+            'empty'              => [200, ['Content-Type' => 'image/png'], ''],
+            'not found'          => [404, ['Content-Type' => 'image/png'], 'png-bytes'],
             'declared too large' => [200, ['Content-Type' => 'image/png', 'Content-Length' => (string) (1024 * 1024 + 1)], 'png-bytes'],
-            'too large' => [200, ['Content-Type' => 'image/png'], str_repeat('x', 1024 * 1024 + 1)],
+            'too large'          => [200, ['Content-Type' => 'image/png'], str_repeat('x', 1024 * 1024 + 1)],
         ];
     }
 }

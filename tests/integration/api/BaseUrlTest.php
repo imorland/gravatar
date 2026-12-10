@@ -49,7 +49,7 @@ class BaseUrlTest extends TestCase
     {
         return $this->send($this->request('POST', '/api/settings', [
             'authenticatedAs' => 1,
-            'json' => $settings,
+            'json'            => $settings,
         ]))->getStatusCode();
     }
 
@@ -95,7 +95,7 @@ class BaseUrlTest extends TestCase
     {
         return [
             'empty string' => [''],
-            'whitespace' => ['  '],
+            'whitespace'   => ['  '],
         ];
     }
 
@@ -113,12 +113,12 @@ class BaseUrlTest extends TestCase
     public static function invalidValues(): array
     {
         return [
-            'file scheme' => ['file:///etc/'],
-            'plain http' => ['http://mirror.example.com/avatar/'],
-            'null' => [null],
+            'file scheme'  => ['file:///etc/'],
+            'plain http'   => ['http://mirror.example.com/avatar/'],
+            'null'         => [null],
             'query string' => ['https://mirror.example.com/avatar/?v=1'],
-            'credentials' => ['https://user:secret@mirror.example.com/avatar/'],
-            'array' => [['https://mirror.example.com/avatar/']],
+            'credentials'  => ['https://user:secret@mirror.example.com/avatar/'],
+            'array'        => [['https://mirror.example.com/avatar/']],
         ];
     }
 }
