@@ -9,20 +9,9 @@
  * file that was distributed with this source code.
  */
 
-use Flarum\Settings\SettingsRepositoryInterface;
-use Illuminate\Database\Schema\Builder;
+use Flarum\Database\Migration;
 
-return [
-    'up' => function (Builder $schema) {
-        /**
-         * @var SettingsRepositoryInterface
-         */
-        $settings = resolve('flarum.settings');
-
-        $settings->set('ianm-gravatar.default', 'mp');
-        $settings->set('ianm-gravatar.rating', 'g');
-    },
-    'down' => function (Builder $schema) {
-        //
-    },
-];
+return Migration::addSettings([
+    'ianm-gravatar.default' => 'mp',
+    'ianm-gravatar.rating' => 'g',
+]);
