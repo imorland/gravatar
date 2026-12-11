@@ -13,6 +13,7 @@ namespace IanM\Gravatar;
 
 use Flarum\Api\Resource;
 use Flarum\Extend;
+use Flarum\Settings\Event\Saving;
 use Flarum\Settings\SettingsRepositoryInterface;
 use IanM\Gravatar\Provider\GravatarProvider;
 
@@ -51,5 +52,9 @@ return [
         ->default('ianm-gravatar.force-default', false)
         ->default('ianm-gravatar.replace-flarum-custom', false)
         ->default('ianm-gravatar.allow-uploads', false)
+        ->default('ianm-gravatar.base-url', '')
         ->serializeToForum('ianmGravatarAllowUploads', 'ianm-gravatar.allow-uploads', 'boolval'),
+
+    (new Extend\Event())
+        ->listen(Saving::class, Listener\ValidateBaseUrl::class),
 ];

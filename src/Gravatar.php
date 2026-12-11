@@ -23,12 +23,7 @@ class Gravatar
      */
     public const SIZES = [1 => 100, 2 => 200, 3 => 300];
 
-    /**
-     * Gravatar base url.
-     *
-     * @var string
-     */
-    private string $publicBaseUrl = 'https://www.gravatar.com/avatar/';
+    public const DEFAULT_BASE_URL = 'https://www.gravatar.com/avatar/';
 
     public function __construct(private SettingsRepositoryInterface $settings, private UrlGenerator $url)
     {
@@ -79,9 +74,6 @@ class Gravatar
         return implode(', ', $entries);
     }
 
-    /**
-     * Get the gravatar directly from gravatar.com.
-     */
     public function getRemote(int $id, int $size = self::SIZES[1]): string
     {
         $user = User::findOrFail($id);
@@ -105,9 +97,38 @@ class Gravatar
         return '.png';
     }
 
+    /**
+     * The mirror URL with a trailing slash, or null unless it is an https URL
+     * the hash can be appended to: no query, fragment or credentials.
+     */
+    public static function normaliseBaseUrl(?string $baseUrl): ?string
+    {
+        $baseUrl = trim((string) $baseUrl);
+        $parts = parse_url($baseUrl);
+
+        if (
+            !filter_var($baseUrl, FILTER_VALIDATE_URL)
+            || $parts === false
+            || strtolower($parts['scheme'] ?? '') !== 'https'
+            || str_contains($baseUrl, '?')
+            || str_contains($baseUrl, '#')
+            || isset($parts['user'])
+            || isset($parts['pass'])
+        ) {
+            return null;
+        }
+
+        return rtrim($baseUrl, '/').'/';
+    }
+
+    private function baseUrl(): string
+    {
+        return self::normaliseBaseUrl($this->settings->get('ianm-gravatar.base-url')) ?? self::DEFAULT_BASE_URL;
+    }
+
     private function buildUrl(string $email, int $size): string
     {
-        $url = $this->publicBaseUrl;
+        $url = $this->baseUrl();
         $url .= $this->hashEmail($email);
         $url .= $this->getExtension();
         $url .= $this->getUrlParameters($size);
