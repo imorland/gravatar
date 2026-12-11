@@ -5,13 +5,20 @@ import Icon from 'flarum/common/components/Icon';
 
 export { default as extend } from './extend';
 
+const allowsUploads = () => !!app.forum.attribute('ianmGravatarAllowUploads');
+
 app.initializers.add('ianm/gravatar', () => {
   // Without an uploaded avatar, AvatarEditor opens the file picker (on click)
-  // or uploads straight away (on drop) instead of showing its menu. Uploads
-  // are disabled, so always fall through to the menu.
+  // instead of showing its menu, which holds the gravatar.com link.
   override(AvatarEditor.prototype, 'quickUpload', function () {});
-  override(AvatarEditor.prototype, 'upload', function () {});
-  override(AvatarEditor.prototype, 'enableDragover', function () {});
+
+  // Dropping a file calls upload() directly, bypassing the menu.
+  override(AvatarEditor.prototype, 'upload', function (original, ...args) {
+    if (allowsUploads()) return original(...args);
+  });
+  override(AvatarEditor.prototype, 'enableDragover', function (original, ...args) {
+    if (allowsUploads()) return original(...args);
+  });
 
   // A gravatar is an avatar, so show the edit icon rather than the "add avatar" one.
   extend(AvatarEditor.prototype, 'view', function (vdom) {
@@ -27,7 +34,8 @@ app.initializers.add('ianm/gravatar', () => {
 
   extend(AvatarEditor.prototype, 'controlItems', function (items) {
     const user = this.attrs.user;
-    items.remove('upload');
+
+    if (!allowsUploads()) items.remove('upload');
 
     if (user.gravatar()) {
       items.remove('remove');
