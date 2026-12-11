@@ -8,6 +8,7 @@ A [Flarum](http://flarum.org) extension. Add [gravatar](https://gravatar.com/) a
 
 - Save on disk space by using Gravatar avatars stored remotely
 - Option to keep or replace existing avatars already uploaded to your forum
+- Option to let users upload an avatar to the forum, falling back to their Gravatar
 - Supports multiple Gravatar default sets
 - Option to override a user-set Gravatar with one from the chosen default set
 - Support for restricting Gravatars to their content rating
@@ -23,7 +24,6 @@ A [Flarum](http://flarum.org) extension. Add [gravatar](https://gravatar.com/) a
 
 ##### TO-DO
 
-- Allow users to switch between gravatar and forum uploaded avatar, with admin option to enable/disable
 - Add support for Gravatar profile fields
 
 ### Installation

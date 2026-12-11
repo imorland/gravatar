@@ -9,14 +9,9 @@
  * file that was distributed with this source code.
  */
 
-use Illuminate\Database\Schema\Builder;
+use Flarum\Database\Migration;
 
-// Must not resolve flarum.settings: the installer runs migrations before it is bound.
-return [
-    'up' => function (Builder $schema) {
-        //
-    },
-    'down' => function (Builder $schema) {
-        //
-    },
-];
+return Migration::addSettings([
+    'ianm-gravatar.default' => 'mp',
+    'ianm-gravatar.rating'  => 'g',
+]);

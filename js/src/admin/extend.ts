@@ -19,6 +19,12 @@ export default [
       help: app.translator.trans('ianm-gravatar.admin.settings.base-url.helptext'),
     }))
     .setting(() => ({
+      label: app.translator.trans('ianm-gravatar.admin.settings.allow-uploads.title'),
+      setting: 'ianm-gravatar.allow-uploads',
+      type: 'bool',
+      help: app.translator.trans('ianm-gravatar.admin.settings.allow-uploads.helptext'),
+    }))
+    .setting(() => ({
       label: app.translator.trans('ianm-gravatar.admin.settings.replace-flarum-custom.title'),
       setting: 'ianm-gravatar.replace-flarum-custom',
       type: 'bool',
